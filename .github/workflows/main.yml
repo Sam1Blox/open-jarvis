@@ -25,7 +25,8 @@ jobs:
 
       - name: Add Material XML Dependency
         run: |
-          echo 'dependencies { implementation "com.google.android.material:material:1.11.0" }' >> app/build.gradle
+          TARGET=$([ -f app/build.gradle.kts ] && echo "app/build.gradle.kts" || echo "app/build.gradle")
+          printf '\ndependencies {\n    implementation("com.google.android.material:material:1.11.0")\n}\n' >> "$TARGET"
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
