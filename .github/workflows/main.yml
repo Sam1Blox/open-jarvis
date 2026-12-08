@@ -23,6 +23,10 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Add Material XML Dependency
+        run: |
+          echo 'dependencies { implementation "com.google.android.material:material:1.11.0" }' >> app/build.gradle
+
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
 
